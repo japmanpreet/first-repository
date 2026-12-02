@@ -1,0 +1,38 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* sample stand-in for the course library data1.military */
+4          libname data1 "./input";
+NOTE: Library DATA1 assigned path=./input.
+5          data data1.military;
+6          input state $ type $ airport $ awards;
+7          datalines;
+15         ;
+16         run;
+NOTE: DATA DATA1.MILITARY
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set DATA1.MILITARY has 7 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         * question 3;
+19         proc print data=data1.military noobs label;
+20         var state type airport awards;
+21         where state='CA' and type='Naval';
+22         label type='Military Branch';
+23         sum awards;
+24         run;
+NOTE: PROC PRINT data=DATA1.MILITARY
+
+NOTE: PROC PRINT completed: 3 observations printed, 4 variables
+
+NOTE: There were 3 observations read from the data set DATA1.MILITARY.
+      WHERE (state='CA') and (type='Naval');
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+

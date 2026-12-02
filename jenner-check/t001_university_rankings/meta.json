@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_university_rankings",
+  "source_file": "pstat130_hw1.sas",
+  "source_blob_sha": "f98b46e0eb4c841f5f377370ec3a0d04ecad88e8",
+  "source_commit": "5e6f8aaad91c379e05ba91908f168fa01eea540b",
+  "notes": "Question 2: inline DATALINES of 2022 university rankings and the PROC PRINT with labels; script is the first part of the file, unchanged."
+}
