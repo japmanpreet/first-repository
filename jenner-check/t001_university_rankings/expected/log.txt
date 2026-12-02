@@ -1,0 +1,38 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          * question 1: created library called home that points to home folder in SAS studio;
+5          * question 2;
+6          data university_rankings_2022;
+7          input rank uni $ city $ state $ tuition_fees;
+8          datalines;
+14         ;
+15         run;
+NOTE: DATA WORK.UNIVERSITY_RANKINGS_2022
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.UNIVERSITY_RANKINGS_2022 has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         proc print noobs label;
+18         label rank='US News Rank (2022)'
+19         uni='University'
+20         city='City'
+21         state='State'
+22         tuition_fees='Tuiton and Fees';
+23         run;
+NOTE: PROC PRINT data=WORK.UNIVERSITY_RANKINGS_2022
+
+NOTE: PROC PRINT completed: 5 observations printed, 5 variables
+
+NOTE: There were 5 observations read from the data set WORK.UNIVERSITY_RANKINGS_2022.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24         *As we can see from the results, some city names are shortened
+25         since they cannot fit within the width constraints of the table;
+
